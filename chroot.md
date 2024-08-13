@@ -1,6 +1,13 @@
 I'll write up proper steps later, but so far, I've used `nixos-generate` to make a basic lxc tarball using s6init to avoid systemd incompatibility, unpacked the tarball, and `chroot`ed into the environment calling `/sbin/init`. 
 
-The following is the output from the `init` script on my rooted Cubot P80 (AOSP 13):
+- You can find the exact config I used [here](https://github.com/HeartfeltHeron/NixOS-on-Termux/blob/main/chroot/configuration.nix).
+- You can find the pre-built tarball [here](https://drive.google.com/file/d/1C-0UPaOJyxxZTOUR8qtiRFNuG0IxAvx9/view?usp=sharing). (Due it's file size, I had to upload it to Google Drive)
+- You can find the init file [here](https://github.com/HeartfeltHeron/NixOS-on-Termux/blob/main/chroot/init).
+
+<details>
+
+<summary>The following is the output from the `init` script on my rooted Cubot P80 (AOSP 13):</summary>
+
 ```sh
 <<< NixOS Stage 2 >>>
 
@@ -235,5 +242,7 @@ s6-rc: info: service network-setup.service successfully started
 s6-rc: info: service network-local-commands.service: starting
 s6-rc: info: service network-local-commands.service successfully started
 ```
+
+</details>
 
 From the output, I assume I'll need to edit the `init` script to get this to work, so I've uploaded that and will keep it up to date with my experiments. 
